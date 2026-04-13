@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Fauzan Center School Portal</title>
+    <style>
+        :root{--primary-color:#006400;--danger-color:#dc3545;--background-color:#f4f4f4;--text-color:#333;--white-color:#fff;--border-color:#ccc;--border-radius:8px;--box-shadow:0 2px 5px rgba(0,0,0,.1)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background-color:var(--background-color);color:var(--text-color);line-height:1.6}.container{width:100%;max-width:1200px;margin:1rem auto;background:var(--white-color);border-radius:var(--border-radius);box-shadow:var(--box-shadow);overflow:hidden}.page{display:none;padding:1.5rem}.page.active{display:block}header{background-color:var(--primary-color);color:var(--white-color);padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center}header h1{font-size:1.5rem}#logout-btn{display:none}.form-container{max-width:500px;margin:2rem auto;padding:2rem;background:#f9f9f9;border-radius:var(--border-radius)}.form-group{margin-bottom:1rem}.form-group label{display:block;margin-bottom:.5rem;font-weight:700}.form-group input,.form-group select{width:100%;padding:.75rem;border:1px solid var(--border-color);border-radius:4px;font-size:1rem}button,.button{display:inline-block;padding:.6rem 1.2rem;border:none;background-color:var(--primary-color);color:var(--white-color);border-radius:4px;cursor:pointer;font-size:.9rem;text-align:center;transition:background-color .3s;margin:.2rem;text-decoration:none}button.secondary,.button.secondary{background-color:#6c757d}button.danger,.button.danger{background-color:var(--danger-color)}button:hover{background-color:#004d00}.action-buttons button,.action-buttons .button{padding:.4rem .8rem;font-size:.8rem}#error-message{color:red;margin-top:1rem;text-align:center}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-bottom:2rem}.card{background:#f9f9f9;padding:1.5rem;border-radius:var(--border-radius);box-shadow:var(--box-shadow)}.card h3{margin-bottom:1rem;color:var(--primary-color)}.table-container{overflow-x:auto;margin-top:1.5rem}table{width:100%;border-collapse:collapse}th,td{padding:.8rem;text-align:left;border-bottom:1px solid #ddd;vertical-align:middle}th{background-color:#f2f2f2}tbody tr:hover{background-color:#f5f5f5}.student-name-link{font-weight:700;color:var(--primary-color);text-decoration:none;cursor:pointer}.student-name-link:hover{text-decoration:underline}.edit-icon{cursor:pointer;margin-left:8px;font-size:0.9em;display:inline-block;color:#777}.edit-icon:hover{color:#000}
+        
+        .report-sheet-wrapper{border:2px solid #000;padding:1.5rem;font-family:Georgia,'Times New Roman',Times,serif;color:#000;position:relative;background:#fff;page-break-inside:avoid;display:flex;flex-direction:column;min-height:9.8in}
+        .watermark-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:2.8rem;font-weight:700;color:#000;opacity:.07;z-index:0;white-space:nowrap}
+        .report-content{position:relative;z-index:1;flex-grow:1;display:flex;flex-direction:column}
+        .report-header{text-align:center;margin-bottom:1rem;border-bottom:2px solid #000;padding-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+        .header-text-logo{font-size:1rem;font-weight:700;padding:0 .5rem;color:var(--primary-color);border:2px solid var(--primary-color);border-radius:var(--border-radius);text-align:center}
+        .school-title-block{flex-grow:1;text-align:center;padding:0 1rem}
+        .school-title-block h2{font-size:1.8rem;margin:0;font-weight:700;color:green;white-space:nowrap}
+        .school-title-block h3{font-size:1.3rem;margin:.2rem 0;font-weight:700;white-space:nowrap}.school-title-block p{margin:0;font-size:1rem}.student-info{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;margin:1.2rem 0;font-size:1.1rem}
+        .report-table-container{flex-grow:1}
+        .report-table-container table{border:2px solid #000;width:100%;border-collapse:collapse}.report-table-container th,.report-table-container td{border:1px solid #000;text-align:center;padding:.5rem}.report-table-container th{font-weight:700;background-color:#e9e9e9}
+        .summary-info{padding-top:1rem;border-top:2px solid #000;font-size:1.1rem;margin-top:1.5rem}
+        .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem}
+        .remarks-section{margin-top:1.5rem}.remarks-section p{font-weight:700;margin-bottom:0.2rem;}
+        .remark-line{border-bottom:1px dotted #000;height:1.5rem;font-style:italic;padding:0.2rem;}
+        .report-footer{margin-top:3rem;display:flex;justify-content:space-between;font-size:1rem}.signature{border-top:1px solid #000;padding-top:.5rem}.page-break{page-break-after:always}.text-blue{color:#00008b}.text-red{color:red;font-weight:700}.text-light-green{color:#2e8b57}.subject-assignment-container{display:flex;gap:2rem;margin-top:1rem}.subject-list{flex:1;border:1px solid var(--border-color);padding:1rem;border-radius:var(--border-radius)}.subject-list h4{margin-top:0}.subject-list div{padding:.5rem;margin:.2rem 0;background:var(--white-color);border:1px solid #ddd;cursor:pointer}.subject-list div:hover{background:#f0f0f0}@media print{body{background:#fff;padding:0;margin:0}.container,.page{box-shadow:none;padding:0;margin:0;border:none!important}.no-print{display:none!important}}
+    </style>
+</head>
+<body>
+    <div class="container no-print">
+        <header><h1 id="header-title">School Portal Login</h1><button id="logout-btn" class="secondary">Logout</button></header>
+        <div id="login-page" class="page active"><div class="form-container"><h2>Login</h2><div class="form-group"><label for="username">Username</label><input type="text" id="username"></div><div class="form-group"><label for="password">Password</label><input type="password" id="password"></div><button id="login-btn">Login</button><p id="error-message"></p></div></div>
+        <div id="admin-dashboard" class="page"><h2 id="admin-welcome"></h2><div class="dashboard-grid"><div class="card"><h3>Add New Teacher</h3><form id="add-teacher-form"><div class="form-group"><input type="text" id="teacher-name" placeholder="Teacher's Username" required></div><div class="form-group"><input type="password" id="teacher-password" placeholder="Password" required></div><button type="submit">Add Teacher</button></form></div><div class="card"><h3>Create New Class</h3><form id="add-class-form"><div class="form-group"><input type="text" id="class-name" placeholder="e.g., Grade 1 Quran" required></div><button type="submit">Add Class</button></form></div><div class="card"><h3>Report Card Settings</h3><form id="settings-form"><div class="form-group"><label>Term</label><input type="text" id="term-setting" required></div><div class="form-group"><label>Session</label><input type="text" id="session-setting" placeholder="e.g., 2025/2026" required></div><button type="submit">Save Settings</button></form></div><div class="card"><h3>Manage Master Subjects</h3><form id="add-subject-form"><div class="form-group"><input type="text" id="subject-name" placeholder="e.g., Fiqh" required></div><button type="submit">Add Subject</button></form><div class="table-container"><table id="master-subject-list"><thead><tr><th>Subject Name</th><th>Action</th></tr></thead><tbody></tbody></table></div></div></div><div class="table-container"><h3>All School Classes</h3><table id="admin-class-list"><thead><tr><th>Class Name</th><th>Assigned Teacher</th><th>Actions</th></tr></thead><tbody></tbody></table></div><div class="table-container"><h3>All Teachers</h3><table id="admin-teacher-list"><thead><tr><th>Username</th><th>Assigned Class</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>
+        <div id="teacher-dashboard" class="page"><h2 id="teacher-welcome"></h2><div class="card"><h3>Your Assigned Class: <span id="teacher-class-name"></span></h3><p>Add new students and manage their scores here.</p><button id="manage-class-btn">Manage My Class</button></div></div>
+        <div id="class-view" class="page"><button class="back-btn secondary no-print">&larr; Back to Dashboard</button><h2 id="class-view-title"></h2><div class="dashboard-grid"><div class="card"><h3>Add New Student</h3><form id="add-student-form"><div class="form-group"><input type="text" id="student-name" placeholder="Enter student's full name" required></div><button type="submit">Add Student</button></form></div><div class="card" id="admin-print-card"><h3>Class Actions</h3><button id="manage-subjects-btn">Manage Subjects for this Class</button><button id="print-all-btn">Print All Reports</button></div></div><div class="table-container"><h3>Student List</h3><table id="student-list-table"><thead><tr><th>S/N</th><th>Student Name</th><th>Total Score</th><th>Position</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>
+        <div id="score-entry-view" class="page"><button class="back-to-class-view-btn secondary">&larr; Back to Class</button><h2 id="score-entry-title"></h2><form id="score-entry-form"><div class="card"><div class="form-group"><label for="student-attendance">Attendance (%)</label><input type="number" id="student-attendance" min="0" max="100"></div></div><div class="table-container"><table><thead><tr><th>Subject</th><th>Enter Total Score (out of 100)</th></tr></thead><tbody id="score-entry-tbody"></tbody></table></div><button type="submit">Save Scores</button></form></div>
+        <div id="subject-assignment-view" class="page"><button class="back-to-class-view-btn secondary">&larr; Back to Class</button><h2 id="subject-assignment-title"></h2><div class="subject-assignment-container"><div class="subject-list"><h4>Available Subjects</h4><div id="available-subjects-list"></div></div><div class="subject-list"><h4>Subjects Assigned to this Class</h4><div id="assigned-subjects-list"></div></div></div></div>
+    </div>
+    <div id="print-area"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let DB = {};
+        let currentUser = null;
+        let currentClassId = null;
+        let currentStudentIdForScores = null;
+
+        const defaultDB = {
+            settings: { term: "First Term", session: "2025/2026" },
+            users: [{ id: 1, username: 'Usman', password: 'Us@#1234', role: 'admin' },{ id: 2, username: 'teacher1', password: 'Teacher@123', role: 'teacher' }],
+            classes: [{ id: 1, name: 'Grade 1 Quran', teacherId: 2, assignedSubjects: [1,2,3,4,5,6,7,8] },{ id: 2, name: 'Grade 2 Hadith', teacherId: null, assignedSubjects: [1,2,3,4,5,6,7,8] }],
+            students: [{ id: 101, name: 'Aisha Bello', classId: 1, attendance: 98, scores: {1:{raw_score:95}, 2:{raw_score:88}, 3:{raw_score:92}, 4:{raw_score:40}, 5:{raw_score:85}} },{ id: 102, name: 'Umar Faruq', classId: 1, attendance: 95, scores: {1:{raw_score:85}, 2:{raw_score:91}, 3:{raw_score:80}} }],
+            subjects: [{ id: 1, name: 'القرآن (Al-Qur\'an)' },{ id: 2, name: 'الحديث (Al-Hadith)' },{ id: 3, name: 'التوحيد (Al-Tawheed)' },{ id: 4, name: 'الفقه (Al-Fiqh)' },{ id: 5, name: 'التجويد (Al-Tajweed)' },{ id: 6, name: 'العربية (Al-Arabiyyah)' },{ id: 7, name: 'الحروف (Al-Huroof)' },{ id: 8, name: 'السيرة (Al-Seerah)' }]
+        };
+        
+        function saveData() { localStorage.setItem('schoolPortalDataV16', JSON.stringify(DB)); }
+        function loadData() {
+            const data = localStorage.getItem('schoolPortalDataV16');
+            DB = data ? JSON.parse(data) : JSON.parse(JSON.stringify(defaultDB));
+            if (!DB.settings) DB.settings = defaultDB.settings;
+            DB.classes.forEach(c => { if(!c.assignedSubjects) c.assignedSubjects = [1,2,3,4,5,6,7,8]; });
+        }
+
+        const pages = document.querySelectorAll('.page'), headerTitle = document.getElementById('header-title');
+        function showPage(pageId) { pages.forEach(p => p.classList.remove('active')); document.getElementById(pageId).classList.add('active'); document.getElementById('logout-btn').style.display = (pageId !== 'login-page') ? 'block' : 'none'; }
+        
+        document.getElementById('login-btn').addEventListener('click', () => { const user = DB.users.find(u => u.username === document.getElementById('username').value && u.password === document.getElementById('password').value); if (user) { currentUser = user; document.getElementById('error-message').textContent = ''; if (user.role === 'admin') { loadAdminDashboard(); showPage('admin-dashboard'); } else { loadTeacherDashboard(); showPage('teacher-dashboard'); } } else { document.getElementById('error-message').textContent = 'Invalid credentials.'; } });
+        document.getElementById('logout-btn').addEventListener('click', () => { currentUser = null; document.getElementById('username').value = ''; document.getElementById('password').value = ''; headerTitle.textContent = "School Portal Login"; showPage('login-page'); });
+
+        function loadAdminDashboard() { headerTitle.textContent = "Admin Dashboard"; document.getElementById('admin-welcome').textContent = `Welcome, ${currentUser.username}!`; document.getElementById('term-setting').value = DB.settings.term; document.getElementById('session-setting').value = DB.settings.session; renderAdminClassList(); renderAdminTeacherList(); renderMasterSubjectList(); }
+        document.getElementById('settings-form').addEventListener('submit', e => { e.preventDefault(); DB.settings.term = document.getElementById('term-setting').value; DB.settings.session = document.getElementById('session-setting').value; saveData(); alert('Settings saved successfully!'); });
+        function renderAdminClassList(){ const tbody=document.querySelector("#admin-class-list tbody");tbody.innerHTML="",DB.classes.forEach(c=>{let t=`<select class="teacher-assign-select" data-class-id="${c.id}">`;t+='<option value="null">-- Unassigned --</option>',DB.users.filter(e=>"teacher"===e.role).forEach(s=>{const n=s.id===c.teacherId,a=DB.classes.some(e=>e.teacherId===s.id&&e.id!==c.id);(n||!a)&&(t+=`<option value="${s.id}" ${n?"selected":""}>${s.username}${a?" (Assigned)":""}</option>`)}),t+="</select>",tbody.innerHTML+=`<tr><td><span class="editable-name" data-type="class" data-id="${c.id}">${c.name}</span></td><td>${t}</td><td class="action-buttons"><button class="view-class-btn" data-class-id="${c.id}">View</button><button class="danger delete-btn" data-type="class" data-id="${c.id}">Delete</button></td></tr>`})}
+        function renderAdminTeacherList(){ const tbody=document.querySelector("#admin-teacher-list tbody");tbody.innerHTML="",DB.users.filter(e=>"teacher"===e.role).forEach(e=>{const t=DB.classes.find(t=>t.teacherId===e.id);tbody.innerHTML+=`<tr><td><span class="editable-name" data-type="teacher" data-id="${e.id}">${e.username}</span></td><td>${t?t.name:"N/A"}</td><td class="action-buttons"><button class="danger delete-btn" data-type="teacher" data-id="${e.id}">Delete</button></td></tr>`})}
+        document.getElementById("add-class-form").addEventListener("submit",e=>{e.preventDefault();const t=document.getElementById("class-name").value.trim();if(t){DB.classes.push({id:Date.now(),name:t,teacherId:null,assignedSubjects:[]});saveData();alert(`Class "${t}" created.`);e.target.reset();loadAdminDashboard()}});
+        document.getElementById("add-teacher-form").addEventListener("submit",e=>{e.preventDefault();const t=document.getElementById("teacher-name").value.trim(),s=document.getElementById("teacher-password").value;if(t&&s){if(DB.users.some(e=>e.username===t)){alert("Username already exists.");return}DB.users.push({id:Date.now(),username:t,password:s,role:"teacher"});saveData();alert(`Teacher "${t}" created.`);e.target.reset();loadAdminDashboard()}});
+
+        function loadTeacherDashboard() { headerTitle.textContent = "Teacher Dashboard"; const c=DB.classes.find(c=>c.teacherId===currentUser.id); currentUser.classId=c?c.id:null; document.getElementById('teacher-welcome').textContent=`Welcome, ${currentUser.username}!`; document.getElementById('teacher-class-name').textContent=c?c.name:'No class assigned'; document.getElementById('manage-class-btn').style.display=c?'block':'none'; }
+        document.getElementById('manage-class-btn').addEventListener('click', () => { loadClassView(currentUser.classId); });
+
+        function loadClassView(classId) { currentClassId=classId; const c=DB.classes.find(c=>c.id===classId); headerTitle.textContent=`Class: ${c.name}`; document.getElementById('class-view-title').textContent=`Managing Class: ${c.name}`; document.getElementById('admin-print-card').style.display = 'block'; renderStudentList(classId); showPage('class-view'); }
+        function renderStudentList(classId) { const tbody=document.querySelector("#student-list-table tbody"),s=DB.students.filter(s=>s.classId===classId),p=calculatePositions(classId);tbody.innerHTML="";if(s.length===0){tbody.innerHTML='<tr><td colspan="5">No students.</td></tr>';return} s.sort((a,b)=>p[a.id]-p[b.id]).forEach((s,i)=>{const t=getTotalScoreForStudent(s.id),o=p[s.id]?p[s.id]:"N/A";tbody.innerHTML+=`<tr><td>${i+1}</td><td><a href="#" class="student-name-link" data-student-id="${s.id}">${s.name}</a><span class="edit-icon editable-name" data-type="student" data-id="${s.id}">&#9998;</span></td><td>${t}</td><td>${o}</td><td class="action-buttons"><button class="edit-scores-btn" data-student-id="${s.id}">Scores</button><button class="danger delete-btn" data-type="student" data-id="${s.id}">Delete</button></td></tr>`}) }
+        document.getElementById("add-student-form").addEventListener("submit",e=>{e.preventDefault();const t=document.getElementById("student-name").value.trim();if(t&&currentClassId){DB.students.push({id:Date.now(),name:t,classId:currentClassId,attendance:null,scores:{}});saveData();alert(`Student "${t}" added.`);e.target.reset();renderStudentList(currentClassId)}});
+        
+        function getSubjectsForClass(classId) { const cls = DB.classes.find(c => c.id === classId); if (!cls || !cls.assignedSubjects) return []; return cls.assignedSubjects.map(id => DB.subjects.find(s => s.id === id)).filter(Boolean); }
+        function loadScoreEntryView(studentId) {
+            currentStudentIdForScores = studentId;
+            const student = DB.students.find(s => s.id === studentId);
+            headerTitle.textContent = `Scores for ${student.name}`;
+            document.getElementById('score-entry-title').textContent = `Enter Scores for ${student.name}`;
+            document.getElementById('student-attendance').value = student.attendance || '';
+            const tbody = document.getElementById('score-entry-tbody');
+            tbody.innerHTML = '';
+            const classSubjects = getSubjectsForClass(student.classId);
+            classSubjects.forEach(subject => {
+                const score = student.scores[subject.id] || { raw_score: '' };
+                tbody.innerHTML += `<tr><td>${subject.name}</td><td><input type="number" class="score-input" data-subject-id="${subject.id}" value="${score.raw_score || ''}" min="0" max="100"></td></tr>`;
+            });
+            showPage('score-entry-view');
+        }
+        document.getElementById('score-entry-form').addEventListener('submit', e => { e.preventDefault(); const student = DB.students.find(s => s.id === currentStudentIdForScores); student.attendance = parseInt(document.getElementById('student-attendance').value) || null; document.querySelectorAll('.score-input').forEach(input => { const subjectId = parseInt(input.dataset.subjectId); const raw_score = input.value === '' ? null : parseInt(input.value); if (!student.scores[subjectId]) student.scores[subjectId] = {}; student.scores[subjectId].raw_score = raw_score; }); saveData(); alert(`Scores for ${student.name} saved successfully!`); loadClassView(currentClassId); });
+        
+        function calculatePositions(classId) { const studentsInClass = DB.students.filter(s => s.classId === classId); const studentScores = studentsInClass.map(s => ({...s, totalScore: getTotalScoreForStudent(s.id) })); studentScores.sort((a,b) => b.totalScore - a.totalScore); let positions = {}; for (let i = 0; i < studentScores.length; i++) { if (i > 0 && studentScores[i].totalScore < studentScores[i-1].totalScore) { positions[studentScores[i].id] = i + 1; } else if (i > 0) { positions[studentScores[i].id] = positions[studentScores[i-1].id]; } else { positions[studentScores[i].id] = 1; } } return positions; }
+        function getTotalScoreForStudent(studentId) { const s=DB.students.find(s=>s.id===studentId); const assignedSubjects = getSubjectsForClass(s.classId).map(sub => sub.id); return Object.entries(s.scores||{}).filter(([subId]) => assignedSubjects.includes(parseInt(subId))).reduce((acc,[,curr]) => acc+(curr.raw_score||0),0); }
+        function getGrade(percentage) { if(percentage >= 75) return 'ممتاز'; if(percentage >= 65) return 'جيد جداً'; if(percentage >= 55) return 'جيد'; if(percentage >= 45) return 'مقبول'; return 'كسلان'; }
+
+        function getAutomaticRemark(averageScore) {
+            if (averageScore >= 80) return 'ممتاز جدًا، أحسنت وواصل التقدم';
+            if (averageScore >= 70) return 'جيد جدًا، استمر على هذا المستوى';
+            if (averageScore >= 60) return 'جيد، لكن تحتاج إلى مزيد من الاجتهاد';
+            if (averageScore >= 50) return 'مقبول، حاول أن تحسن أداءك';
+            return 'ضعيف، عليك بالاجتهاد أكثر';
+        }
+
+        function generateReportHTML(studentId) {
+            const student = DB.students.find(s => s.id === studentId), cls = DB.classes.find(c => c.id === student.classId);
+            const positions = calculatePositions(student.classId), studentPosition = positions[student.id] ? positions[student.id] : 'N/A';
+            const studentsInClass = DB.students.filter(s => s.classId === student.classId).length;
+            const classSubjects = getSubjectsForClass(student.classId);
+            let tableRows = '', grandTotal = 0;
+            classSubjects.forEach((subject, index) => {
+                const score = student.scores[subject.id], raw = score ? score.raw_score : null;
+                const ca1 = raw !== null ? Math.round(raw * 0.2) : '—', ca2 = raw !== null ? Math.round(raw * 0.2) : '—', exam = raw !== null ? Math.round(raw * 0.6) : '—', total = raw !== null ? raw : '—';
+                const grade = raw !== null ? getGrade(raw) : '—';
+                const gradeClass = grade === 'كسلان' ? 'text-red' : 'text-light-green';
+                if (raw !== null) grandTotal += raw;
+                tableRows += `<tr><td>${index + 1}</td><td>${subject.name}</td><td>${ca1}</td><td>${ca2}</td><td>${exam}</td><td>${total}</td><td class="${gradeClass}">${grade}</td></tr>`;
+            });
+            const grandTotalPossible = classSubjects.length * 100, overallPercentage = grandTotalPossible > 0 ? ((grandTotal / grandTotalPossible) * 100).toFixed(2) : 0;
+            const logoText = 'العلم: قال الله قال رسول الله';
+            const currentDate = new Date().toLocaleDateString('en-GB');
+            const automaticRemark = getAutomaticRemark(overallPercentage);
+
+            return `<div class="report-sheet-wrapper">
+                <div class="watermark-text">مركز الشيخ الفوزان لتحفيظ القرءان والدراسات العامة</div>
+                <div class="report-content">
+                    <div>
+                        <div class="report-header">
+                            <div class="header-text-logo">${logoText}</div>
+                            <div class="school-title-block">
+                                <h2>مركز الشيخ الفوزان لتحفيظ القرءان والدراسات العامة</h2>
+                                <h3>AL-FAUZAN CENTER FOR QUR'AN AND GENERAL STUDIES</h3>
+                                <p>Kukar Auwale Dangaladima I Ward<br>Aliero Local Government, Kebbi State</p>
+                                <h3 style="margin-top:0.8rem;">Report Sheet (كشف الدرجات)</h3>
+                            </div>
+                            <div class="header-text-logo">${logoText}</div>
+                        </div>
+                        <div class="student-info">
+                            <div><strong>Name:</strong> <span class="text-blue">${student.name}</span></div><div><strong>Class:</strong> ${cls.name}</div>
+                            <div><strong>Term:</strong> ${DB.settings.term}</div><div><strong>Session:</strong> ${DB.settings.session}</div>
+                            <div><strong>Date:</strong> ${currentDate}</div>
+                        </div>
+                        <div class="report-table-container"><table><thead><tr><th>S/N</th><th>SUBJECT</th><th>CA 1(20)</th><th>CA 2(20)</th><th>Exam(60)</th><th>TOTAL(100)</th><th>GRADE</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+                    </div>
+                    <div style="margin-top: auto;">
+                        <div class="summary-info"><div class="summary-grid">
+                            <div><strong>Total Score:</strong> ${grandTotal} / ${grandTotalPossible}</div><div><strong>Position in Class:</strong> <span class="text-blue">${studentPosition}</span></div>
+                            <div><strong>Percentage:</strong> ${overallPercentage}%</div><div><strong>Out of:</strong> ${studentsInClass}</div>
+                            <div style="grid-column: 1 / -1;"><strong>Attendance:</strong> ${student.attendance !== null ? student.attendance + '%' : 'N/A'}</div>
+                        </div></div>
+                        <div class="remarks-section"><p>Class Teacher's Remarks:</p><div class="remark-line">${automaticRemark}</div></div>
+                        <div class="report-footer"><div class="signature">Class Teacher's Signature</div><div class="signature">Headmaster's Signature</div></div>
+                    </div>
+                </div>
+            </div>`;
+        }
+        function displayReport(studentId) { const reportHTML = generateReportHTML(studentId); const printArea = document.getElementById('print-area'); printArea.innerHTML = `<div id="report-sheet-view" class="page active no-print"><button class="back-to-class-view-btn secondary no-print">&larr; Back to Class</button><div id="printable-report">${reportHTML}</div><button id="print-report-btn" class="no-print">Print Report</button></div>`; document.querySelector('.container').style.display = 'none'; printArea.style.display = 'block'; document.querySelectorAll('.no-print').forEach(el => el.style.display = 'none'); document.getElementById('printable-report').style.display = 'block'; }
+        
+        document.getElementById('print-all-btn').addEventListener('click', () => { if (!confirm(`This will prepare all reports for this class to be printed. Continue?`)) return; const studentsInClass = DB.students.filter(s => s.classId === currentClassId); let allReportsHTML = ''; studentsInClass.forEach(student => { allReportsHTML += `<div class="page-break">${generateReportHTML(student.id)}</div>`; }); const printArea = document.getElementById('print-area'); printArea.innerHTML = allReportsHTML; document.querySelector('.container').style.display = 'none'; printArea.style.display = 'block'; setTimeout(() => { window.print(); window.location.reload(); }, 500); });
+        
+        function renderMasterSubjectList() { const tbody = document.getElementById('master-subject-list').querySelector('tbody'); tbody.innerHTML = ''; DB.subjects.forEach(s => { tbody.innerHTML += `<tr><td><span class="editable-name" data-type="subject" data-id="${s.id}">${s.name}</span></td><td><button class="danger delete-btn" data-type="subject" data-id="${s.id}">Delete</button></td></tr>`; }); }
+        document.getElementById('add-subject-form').addEventListener('submit', e => { e.preventDefault(); const name = document.getElementById('subject-name').value.trim(); if(name) { DB.subjects.push({id: Date.now(), name}); saveData(); renderMasterSubjectList(); e.target.reset(); }});
+        
+        function loadSubjectAssignmentView(classId) {
+            currentClassId = classId;
+            const cls = DB.classes.find(c => c.id === classId);
+            document.getElementById('subject-assignment-title').textContent = `Assign Subjects for ${cls.name}`;
+            const availableList = document.getElementById('available-subjects-list');
+            const assignedList = document.getElementById('assigned-subjects-list');
+            availableList.innerHTML = ''; assignedList.innerHTML = '';
+            
+            const assignedIds = new Set(cls.assignedSubjects || []);
+
+            DB.subjects.filter(s => !assignedIds.has(s)).sort((a, b) => {
+                if (a.name.includes("Al-Qur'an")) return -1;
+                if (b.name.includes("Al-Qur'an")) return 1;
+                return a.name.localeCompare(b.name);
+            }).forEach(s => {
+                const el = document.createElement('div'); el.textContent = s.name; el.dataset.subjectId = s.id; el.classList.add('available-subject-item'); availableList.appendChild(el);
+            });
+
+            const subjectsToDisplay = cls.assignedSubjects.map(id => DB.subjects.find(s => s.id === id)).filter(Boolean);
+            subjectsToDisplay.forEach((s, index) => {
+                const el = document.createElement('div'); el.textContent = `${index + 1}. ${s.name}`; el.dataset.subjectId = s.id; el.classList.add('assigned-subject-item'); assignedList.appendChild(el);
+            });
+            showPage('subject-assignment-view');
+        }
+
+        document.body.addEventListener('click', e => {
+            const t = e.target;
+            if(t.classList.contains("view-class-btn")) loadClassView(parseInt(t.dataset.classId));
+            if(t.id === "manage-subjects-btn") loadSubjectAssignmentView(currentClassId);
+            if(t.classList.contains("back-btn")) { "admin" === currentUser.role ? (loadAdminDashboard(), showPage("admin-dashboard")) : (loadTeacherDashboard(), showPage("teacher-dashboard")); }
+            if(t.classList.contains("back-to-class-view-btn")) { document.getElementById('print-area').style.display = 'none'; document.querySelector('.container').style.display = 'block'; loadClassView(currentClassId); }
+            if(t.classList.contains("edit-scores-btn")) loadScoreEntryView(parseInt(t.dataset.studentId));
+            if(t.classList.contains("student-name-link")) { e.preventDefault(); displayReport(parseInt(t.dataset.studentId)); }
+            if(t.id === "print-report-btn") window.print();
+            if (t.classList.contains("available-subject-item")) { const subjectId = parseInt(t.dataset.subjectId); const cls = DB.classes.find(c => c.id === currentClassId); if (!cls.assignedSubjects.includes(subjectId)) { cls.assignedSubjects.push(subjectId); saveData(); } loadSubjectAssignmentView(currentClassId); }
+            if (t.classList.contains("assigned-subject-item")) { const subjectId = parseInt(t.dataset.subjectId); const cls = DB.classes.find(c => c.id === currentClassId); cls.assignedSubjects = cls.assignedSubjects.filter(id => id !== subjectId); saveData(); loadSubjectAssignmentView(currentClassId); }
+            if (t.classList.contains("delete-btn")) { const type = t.dataset.type, id = parseInt(t.dataset.id); if("class"===type&&confirm("DELETE this class and ALL students?")){DB.classes=DB.classes.filter(c=>c.id!==id);DB.students=DB.students.filter(s=>s.classId!==id);saveData();loadAdminDashboard()} else if("teacher"===type&&confirm("DELETE this teacher?")){DB.users=DB.users.filter(u=>u.id!==id);DB.classes.forEach(c=>{if(c.teacherId===id)c.teacherId=null});saveData();loadAdminDashboard()} else if("student"===type&&confirm("DELETE this student?")){DB.students=DB.students.filter(s=>s.id!==id);saveData();renderStudentList(currentClassId)} else if("subject"===type&&confirm("DELETE this subject from master list? This will remove it from all classes.")){DB.subjects=DB.subjects.filter(s=>s.id!==id);DB.classes.forEach(c=>{c.assignedSubjects=c.assignedSubjects.filter(subId=>subId!==id)});saveData();renderMasterSubjectList()}}
+            if (t.classList.contains("editable-name") || (t.classList.contains("edit-icon"))) {
+                 const id = parseInt(t.dataset.id);
+                 if (id) {
+                    const item = ('class' === t.dataset.type) ? DB.classes.find(i=>i.id===id) : ('student' === t.dataset.type) ? DB.students.find(i=>i.id===id) : ('teacher' === t.dataset.type) ? DB.users.find(u=>u.id===id) : DB.subjects.find(s=>s.id===id);
+                    if (item) {
+                        const currentName = ('teacher' === t.dataset.type) ? item.username : item.name;
+                        const n = prompt(`Enter new name for "${currentName}":`,currentName); 
+                        if(n&&n.trim()!==""){ 
+                            if('teacher'=== t.dataset.type){const p=prompt(`Enter new password for ${n} (leave blank to keep current):`);item.username=n;if(p)item.password=p} else {item.name=n} 
+                            saveData(); 
+                            if(document.getElementById("admin-dashboard").classList.contains("active"))loadAdminDashboard(); 
+                            if(document.getElementById("class-view").classList.contains("active"))renderStudentList(currentClassId);
+                            if(document.getElementById("subject-assignment-view").classList.contains("active"))loadSubjectAssignmentView(currentClassId);
+                        }
+                    }
+                }
+            }
+        });
+        document.body.addEventListener('change', e => { if(e.target.classList.contains("teacher-assign-select")) { const c=parseInt(e.target.dataset.classId),t=e.target.value==="null"?null:parseInt(e.target.value);DB.classes.find(cls=>cls.id===c).teacherId=t;saveData();renderAdminClassList();renderAdminTeacherList()}});
+        
+        loadData();
+    });
+    </script>
+</body>
+</html>
